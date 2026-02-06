@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - LMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Student Dashboard</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="student-dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="#"><i class="fas fa-book"></i> My Courses</a></li>
+            <li><a href="#"><i class="fas fa-tasks"></i> Assignments</a></li>
+            <li><a href="#"><i class="fas fa-chart-line"></i> Progress</a></li>
+            <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
+        </ul>
+        <div class="user-menu">
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=4361ee&color=fff" alt="User" class="user-avatar">
+                <div class="user-details">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-role">Student</span>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropdown-toggle">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="#"><i class="fas fa-user"></i> My Profile</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="index.html" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+        <button class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-user-graduate"></i> Quick Stats</h3>
+            </div>
+            <div class="sidebar-stats">
+                <div class="stat-item">
+                    <i class="fas fa-book-open"></i>
+                    <div>
+                        <span class="stat-value">5</span>
+                        <span class="stat-label">Courses</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-tasks"></i>
+                    <div>
+                        <span class="stat-value">3</span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-star"></i>
+                    <div>
+                        <span class="stat-value">85%</span>
+                        <span class="stat-label">Avg Score</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <span class="stat-value">120</span>
+                        <span class="stat-label">Study Hours</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <h3><i class="fas fa-th-large"></i> Quick Links</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> Schedule</a></li>
+                    <li><a href="#"><i class="fas fa-file-download"></i> Resources</a></li>
+                    <li><a href="#"><i class="fas fa-comments"></i> Discussions</a></li>
+                    <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+                    <li><a href="#"><i class="fas fa-award"></i> Achievements</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Welcome back, John!</h1>
+                    <p>You have 3 pending assignments and 2 new announcements.</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> New Course
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-bell"></i> View Alerts
+                    </button>
+                </div>
+            </section>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Active Courses</h3>
+                        <p class="stat-number">5</p>
+                        <p class="stat-change">+2 this month</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card success">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Completed</h3>
+                        <p class="stat-number">12</p>
+                        <p class="stat-change">85% success rate</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card warning">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Pending Tasks</h3>
+                        <p class="stat-number">3</p>
+                        <p class="stat-change">Due this week</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card info">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Performance</h3>
+                        <p class="stat-number">85%</p>
+                        <p class="stat-change">+5% from last month</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Courses -->
+            <section class="courses-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-book"></i> My Courses</h2>
+                    <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <span class="course-category">Computer Science</span>
+                            <span class="course-status active">Active</span>
+                        </div>
+                        <div class="course-body">
+                            <h3>Introduction to Programming</h3>
+                            <p>Learn the fundamentals of programming with Python</p>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 75%"></div>
+                                </div>
+                                <span>75% Complete</span>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-instructor">
+                                <i class="fas fa-user"></i>
+                                <span>Dr. Smith</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Continue</button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-header">
+                            <span class="course-category">Mathematics</span>
+                            <span class="course-status active">Active</span>
+                        </div>
+                        <div class="course-body">
+                            <h3>Calculus I</h3>
+                            <p>Master differential and integral calculus concepts</p>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 60%"></div>
+                                </div>
+                                <span>60% Complete</span>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-instructor">
+                                <i class="fas fa-user"></i>
+                                <span>Prof. Johnson</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Continue</button>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card">
+                        <div class="course-header">
+                            <span class="course-category">Web Development</span>
+                            <span class="course-status completed">Completed</span>
+                        </div>
+                        <div class="course-body">
+                            <h3>Modern Web Development</h3>
+                            <p>Build responsive websites with HTML, CSS & JavaScript</p>
+                            <div class="course-progress">
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 100%"></div>
+                                </div>
+                                <span>100% Complete</span>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-instructor">
+                                <i class="fas fa-user"></i>
+                                <span>Ms. Davis</span>
+                            </div>
+                            <button class="btn btn-outline btn-sm">View Certificate</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upcoming Assignments -->
+            <section class="assignments-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tasks"></i> Upcoming Assignments</h2>
+                    <a href="#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Assignment</th>
+                                <th>Course</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Programming Assignment 2</strong>
+                                    <p>Implement sorting algorithms</p>
+                                </td>
+                                <td>CS101 - Programming</td>
+                                <td>Mar 15, 2024</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm">Submit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Math Problem Set 3</strong>
+                                    <p>Integration problems</p>
+                                </td>
+                                <td>MATH201 - Calculus</td>
+                                <td>Mar 18, 2024</td>
+                                <td><span class="status-badge submitted">Submitted</span></td>
+                                <td>
+                                    <button class="btn btn-outline btn-sm">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Research Paper</strong>
+                                    <p>Topic: Artificial Intelligence</p>
+                                </td>
+                                <td>ENG301 - Research Methods</td>
+                                <td>Mar 20, 2024</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm">Submit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Web Project</strong>
+                                    <p>E-commerce website</p>
+                                </td>
+                                <td>WEB401 - Web Dev</td>
+                                <td>Mar 25, 2024</td>
+                                <td><span class="status-badge graded">Graded: 85/100</span></td>
+                                <td>
+                                    <button class="btn btn-outline btn-sm">Review</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
